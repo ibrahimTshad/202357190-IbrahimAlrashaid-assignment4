@@ -151,3 +151,72 @@ select {
     .sort-field { width: 100%; }
     .section-heading { align-items: start; }
 }
+
+/* Nine grid positions keep the dot arrangement correct for all six faces. */
+.dice-demo {
+    display: grid;
+    grid-template-columns: minmax(240px, 0.85fr) minmax(0, 1.15fr);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+.dice-stage {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 2rem;
+    min-height: 330px;
+    padding: 2rem;
+    background: var(--bg);
+    border-right: 1px solid var(--border);
+}
+.die {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    justify-items: center;
+    align-items: center;
+    width: 136px;
+    height: 136px;
+    padding: 20px;
+    border: 2px solid var(--border);
+    border-radius: 24px;
+    background: var(--card);
+    box-shadow: 0 6px 0 var(--border), 0 12px 24px #00000012;
+    transform-origin: center;
+}
+.pip { width: 18px; height: 18px; border-radius: 50%; background: var(--primary); opacity: 0; }
+.die:is([data-value="2"], [data-value="3"], [data-value="4"], [data-value="5"], [data-value="6"]) .pip:is(:nth-child(1), :nth-child(9)),
+.die:is([data-value="4"], [data-value="5"], [data-value="6"]) .pip:is(:nth-child(3), :nth-child(7)),
+.die:is([data-value="1"], [data-value="3"], [data-value="5"]) .pip:nth-child(5),
+.die[data-value="6"] .pip:is(:nth-child(4), :nth-child(6)) { opacity: 1; }
+.die.is-rolling { animation: dice-tumble 650ms ease-in-out; }
+#roll-dice[aria-disabled="true"] { cursor: progress; opacity: 0.6; }
+.dice-details { padding: 2rem; align-self: center; min-width: 0; }
+.dice-result { font-size: 1.6rem; font-weight: 700; margin: 0 0 0.5rem; color: var(--primary); }
+.dice-details h3 { margin-top: 1.75rem; }
+.dice-history { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+.dice-history li {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-weight: 700;
+}
+.dice-history li:first-child { border-color: var(--primary); color: var(--primary); }
+@keyframes dice-tumble {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    20% { transform: translateY(-18px) rotate(-18deg); }
+    45% { transform: translateY(-8px) rotate(22deg); }
+    70% { transform: translateY(-14px) rotate(-12deg); }
+    85% { transform: translateY(-3px) rotate(6deg); }
+}
+@media (max-width: 650px) {
+    .dice-demo { grid-template-columns: minmax(0, 1fr); }
+    .dice-stage { min-height: 280px; border-right: 0; border-bottom: 1px solid var(--border); }
+    .dice-details { padding: 1.5rem; }
+}

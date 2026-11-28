@@ -7,6 +7,7 @@
     <title>Ibrahim Alrashaid | Portfolio</title>
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/script.js" defer></script>
+    <script src="js/dice.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -16,6 +17,7 @@
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#playground">Playground</a></li>
                 <li><a href="#github">GitHub</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -84,6 +86,29 @@
                 <h3>No projects found</h3>
                 <p>Try a different keyword or reset the filters to see all projects.</p>
                 <button id="reset-filters" type="button">Reset filters</button>
+            </div>
+        </section>
+        <section id="playground" class="section" aria-labelledby="dice-heading">
+            <p class="eyebrow">A little experiment</p>
+            <h2 id="dice-heading">Dice roller</h2>
+            <p class="muted">Take a quick break and give it a roll. What will you get?</p>
+            <div class="dice-demo">
+                <div class="dice-stage">
+                    <div id="dice-face" class="die" data-value="1" role="img" aria-label="Die showing 1">
+                        <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+                        <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+                        <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+                    </div>
+                    <button id="roll-dice" class="primary" type="button" disabled>Roll dice</button>
+                </div>
+                <div class="dice-details">
+                    <p id="dice-result" class="dice-result" role="status" aria-live="polite" aria-atomic="true">Ready when you are.</p>
+                    <p class="muted">Roll again to try your luck. Each roll gives a number from 1 to 6.</p>
+                    <h3 id="dice-history-heading">Recent rolls</h3>
+                    <p id="dice-history-empty" class="muted">Your last five rolls will appear here, newest first.</p>
+                    <ol id="dice-history" class="dice-history" aria-labelledby="dice-history-heading"></ol>
+                    <noscript><p>Enable JavaScript to try the dice roller.</p></noscript>
+                </div>
             </div>
         </section>
         <section id="github" class="section" aria-labelledby="github-heading" data-username="ibrahimTshad">
